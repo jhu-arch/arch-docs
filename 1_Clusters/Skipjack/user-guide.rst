@@ -590,32 +590,37 @@ renew expiring allocations, and report publication and grant data.
 Because an active project and allocation assignment is required to access Skipjack,
 users cannot log into the system until a PI or `Proxy Account Manager`_ adds them.
 
+|
+|
 
+----
 
 Request Account Upgrade to PI
 -----------------------------
 
 .. note::
 
-   This section is for Principal Investigators actively conducting research
-   with Skipjack.
+   .. rst-class:: spaced
 
-Principal Investigators (PI) on Skipjack can request to have their account upgraded to PI status.
-Requests are reviewed by staff.
+   - **This section is for Principal Investigators actively conducting research
+     with Skipjack.**
+
+   - **Requests are reviewed by staff.**
+                                                                 
+                                
 
 When an account is upgraded from **User** to **PI**:
 
-  - A default project is automatically created with a small compute allocation for testing purposes.
-  - 1 TB of scratch storage is provisioned to the PI [#f1]_. This directory is for use across all the
-    PI's current and future projects.
+  - A default project is automatically created with limited compute allocation for testing purposes.
+  - 1 TB of scratch storage is provisioned to the PI [#f1]_. This directory is for use across all the PI's current and future projects.
 
 .. image:: images/pi-flowchart.png
 
 .. [#f1] If your group needs more scratch space, email `arch@jhu.edu <mailto:arch@jhu.edu>`_ with a justification.
    For large amounts of data, request `Project Storage <Request Project Storage_>`_.
 
-To request an account upgrade to PI
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Steps for requesting account upgrade to PI
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 1. In the Arch Portal, click on the dropdown menu in the upper right next to the username and icon. Select
    **My Profile**.
@@ -639,33 +644,35 @@ To request an account upgrade to PI
 When a request is made, a notification is sent to staff to review. Your request
 will remain in the pending state until it is approved.
 
-
 |
 |
 
 ----
 
+Add a Cost Center
+-----------------
+
+.. note:: 
+
+   .. rst-class:: spaced
+
+   - **Regarding Cost**
+     
+     **Moving to Skipjack does not trigger any immediate billing changes. Free compute access will remain available for now. Please be assured that there will be no billing without substantial prior communication, and there will never be any form of retroactive billing to users.**
+
+   - **Only PIs can add a cost center.**
+
+
 PIs who want to add additional projects and allocations can do so by following the steps below.
+
+.. _flowchart of pi adding projects:
 
 .. image:: images/pi-add-project-flowchart.png
 
 
-Add a Cost Center
------------------
 
-.. admonition:: Regarding Cost
-   :class: note
-
-   Moving to Skipjack does not trigger any immediate billing changes. Free
-   compute access will remain available for now. Please be assured that there
-   will be no billing without substantial prior communication, and there will
-   never be any form of retroactive billing to users.
-
-
-.. note::
-
-   Only PIs can add a cost center.
-
+Steps for adding a cost center
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 
 1. In the left navigation pane, select **Cost Centers**.
@@ -686,18 +693,20 @@ Add a Cost Center
 ----
 
 
-Create a Project
-----------------
+Create Additional Projects
+--------------------------
 
 .. note::
 
-   PIs are automatically assigned a default project and allocation when their account status is
-   upgraded from user to PI. Use the steps below to create additional projects.
+   .. rst-class:: spaced
 
+   - PIs are automatically assigned a default project and allocation when their account status is upgraded from user to PI. **This section is for creating additional projects.**
+                                                        
+   - **Only PIs can create a project.**
+                                                
 
-.. note::
-
-   Only PIs can create a project.
+Steps for creating a project
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Before starting, if you are creating a JHU-affiliated project, you need
 to first create a Cost Center (see `Add a Cost Center`_ above).
@@ -744,9 +753,12 @@ Request a Project Compute Allocation
 
 .. note::
 
-   This section is for PIs with an approved project.
+   - **This section is for PIs with an approved project.**
 
 Once a project is approved, a compute allocation for time on the cluster can be requested.
+
+Steps for requesting compute allocation
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 1. From the Arch Portal home screen, navigate to the desired project.
    You can follow Projects -> My Projects. Then select the project from the table by clicking
@@ -780,7 +792,7 @@ Request Project Storage
 
 .. note::
 
-   This section is for PIs with an approved project.
+   - **This section is for PIs with an approved project.**
 
 Skipjack has two kinds of group storage for a PI:
 
@@ -794,8 +806,8 @@ Both are associated with the PI, not with a project: a PI has one scratch direct
 directory, however many projects they have. Project members reach the Project Storage directory through the
 ``~/projects_<PI>`` link in their home directory, or directly at ``/projects/<PI>``.
 
-Steps to Request Additional Storage
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Steps for requesting additional storage
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 1. From the Arch Portal home screen, navigate to the desired project.
    You can follow Projects -> My Projects. Then select the project from the table by clicking
@@ -856,7 +868,11 @@ Add Users to a Project or Allocation
 
 .. note::
 
-   Only PIs and managers of the same project can add users.
+   - **Only the PIs and the assigned proxy managers can add users.**
+
+
+Steps for adding users to project
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 1. Navigate to the project.
 
@@ -898,7 +914,10 @@ Users with this role can add or remove users from projects and resource allocati
 
 .. note::
 
-   Only PIs can assign a user to manage a project they own.
+   - **Only PIs can assign a user to manage a project they own.**
+
+Steps for assigning proxy managers
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 1. From the project page locate the Users table.
 

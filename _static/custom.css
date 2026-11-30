@@ -241,3 +241,8 @@ body,
     color: #8a8a8a;
     margin-top: 2.5em;
 }
+
+/* Spacing between bullets in the note section */
+.rst-content ul.spaced > li {
+    margin-bottom: 0.6em;
+}

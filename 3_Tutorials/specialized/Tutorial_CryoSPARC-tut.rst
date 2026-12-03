@@ -51,23 +51,25 @@ Before any tutorial
 
 **Names to replace** in the commands:
 
-+------------------------+--------------------------------------------------------------------------------+
-| In this guide          | Means                                                                          |
-+========================+================================================================================+
-| ``<pi>``               | the JHED of the PI whose lab this CryoSPARC belongs to                         |
-+------------------------+--------------------------------------------------------------------------------+
-| ``<you>``              | your own username                                                              |
-+------------------------+--------------------------------------------------------------------------------+
-| ``ext-<pi>-cryosparc`` | the lab's CryoSPARC account. CryoSPARC runs as it; nobody logs in with it, and |
-|                        | nobody in the lab acts as it                                                   |
-+------------------------+--------------------------------------------------------------------------------+
-| ``<pi>_cryosparc``     | the lab's Slurm account, which pays for CryoSPARC's jobs                       |
-+------------------------+--------------------------------------------------------------------------------+
-| ``<host>``             | the node your lab's CryoSPARC master runs on: one of ``cryo01`` to ``cryo04``  |
-|                        | (the ``cryosparc`` partition), assigned by ARCH                                |
-+------------------------+--------------------------------------------------------------------------------+
-| ``<port>``             | the port your lab's CryoSPARC answers on. ARCH assigns it                      |
-+------------------------+--------------------------------------------------------------------------------+
++------------------------+---------------------------------------------------------------------------------+
+| In this guide          | Means                                                                           |
++========================+=================================================================================+
+| ``<pi>``               | the JHED of the PI whose lab this CryoSPARC belongs to                          |
++------------------------+---------------------------------------------------------------------------------+
+| ``<you>``              | your own username. If you are the PI, ``<pi>`` and ``<you>`` are the same name  |
++------------------------+---------------------------------------------------------------------------------+
+| ``ext-<pi>-cryosparc`` | the lab's CryoSPARC account. CryoSPARC runs as it; nobody logs in with it, and  |
+|                        | nobody in the lab acts as it                                                    |
++------------------------+---------------------------------------------------------------------------------+
+| ``<pi>_cryosparc``     | the lab's Slurm account, which pays for CryoSPARC's jobs                        |
++------------------------+---------------------------------------------------------------------------------+
+| ``<host>``             | the node your lab's CryoSPARC master runs on now: one of ``cryo01`` to          |
+|                        | ``cryo04`` (the ``cryosparc`` partition). Slurm picks it each time the master's |
+|                        | job starts, so it can change;                                                   |
+|                        | ``squeue -u ext-<pi>-cryosparc -n cryosparc-<pi> -h -o %N`` shows it            |
++------------------------+---------------------------------------------------------------------------------+
+| ``<port>``             | the port your lab's CryoSPARC answers on. ARCH assigns it                       |
++------------------------+---------------------------------------------------------------------------------+
 
 **Where to type.** On a Skipjack login node, unless the step names another place.
 
@@ -218,18 +220,22 @@ The license ID reaches ARCH through a settings file in your own home, never thro
 
    /apps/helpers/cryosparc.sh config
 
-``config`` asks 37 settings, one per line, with the value it offers in brackets. Type the two below and
-press **Enter** at every other line; ARCH types the rest of your lab's settings at install (step 6):
+``config`` asks 17 settings, one per line, with the value it offers in brackets, and two questions that
+keep a group of settings each. Type your license ID and press **Enter** at every other line, both
+questions included; ARCH types the rest of your lab's settings at install (step 6):
 
-+-----------------+---------------------------------------------------------------------------------+
-| Prompt          | Type                                                                            |
-+=================+=================================================================================+
-| ``LICENSE_ID``  | your license ID (for a lab coming from Rockfish: the second one)                |
-+-----------------+---------------------------------------------------------------------------------+
-| ``MASTER_HOST`` | ``cryo01``. ``config`` needs a compute node here; ARCH sets your lab's own host |
-|                 | at install. The brackets show the login node you are on, which ``config`` does  |
-|                 | not accept: after three more tries it exits without saving                      |
-+-----------------+---------------------------------------------------------------------------------+
++---------------------------------------------------------+----------------------------------------------------------------------------------+
+| Prompt                                                  | Type                                                                             |
++=========================================================+==================================================================================+
+| ``LICENSE_ID``                                          | your license ID (for a lab coming from Rockfish: the second one)                 |
++---------------------------------------------------------+----------------------------------------------------------------------------------+
+| ``Keep these MASTER_* settings? n asks each one (Y/n)`` | nothing: Enter keeps the master's job settings printed above it (partition and   |
+|                                                         | QOS ``cryosparc``, ``MASTER_HOST`` blank: any node of the partition, no time     |
+|                                                         | limit, no reservation)                                                           |
++---------------------------------------------------------+----------------------------------------------------------------------------------+
+| ``Keep these lane settings? n asks each one (Y/n)``     | nothing: Enter keeps the settings of CryoSPARC's jobs and the rest printed above |
+|                                                         | it (``PARTITION=a100``, ``CPU_PARTITION=med``, ``WALLTIME=72:00:00``, ...)       |
++---------------------------------------------------------+----------------------------------------------------------------------------------+
 
 This is the whole session. What you type is after the colon; a line that ends at the colon is Enter:
 
@@ -237,7 +243,6 @@ This is the whole session. What you type is after the colon; a line that ends at
 
    Enter keeps the value in [brackets]; - clears it.
    NAME [<pi>]:
-   MODE [cluster]:
    VERSION [5.0.7]:
    LICENSE_ID []: <your license ID>
    DEST [/scratch/<affiliation>/<pi>/cryosparc]:
@@ -245,13 +250,9 @@ This is the whole session. What you type is after the colon; a line that ends at
    SSDPATH [/scratch/<affiliation>/<pi>/cryosparc/cache]:
    PROJECT_DIRS [/scratch/<affiliation>/<pi>/cryosparc/projects]:
    PORT [25000]:
-   MASTER_HOST [<the login node you are on>]: cryo01
-   MASTER_PARTITION [cryosparc]:
-   MASTER_RESERVATION []:
-   MASTER_QOS [cryosparc]:
-   MASTER_CPUS [4]:
-   MASTER_MEM [24G]:
-   MASTER_TIME []:
+   The master's Slurm job: MASTER_PARTITION=cryosparc MASTER_QOS=cryosparc MASTER_CPUS=4 MASTER_MEM=24G MASTER_TIME=UNLIMITED (blank: MASTER_HOST MASTER_RESERVATION)
+     MASTER_HOST blank: the job runs on any node of partition cryosparc
+   Keep these MASTER_* settings? n asks each one (Y/n):
    EMAIL [<you>@jhu.edu]:
    ADMIN_USER [admin]:
    FIRSTNAME [admin]:
@@ -259,20 +260,10 @@ This is the whole session. What you type is after the colon; a line that ends at
    SRC_DIR [/home/<affiliation>/<you>/.cryosparc/src]:
    BASE_SIF [/apps/software/cryosparc/cryosparc-base.sif]:
    STATE_DIR [/scratch/<affiliation>/<pi>/cryosparc/state]:
-   OVERLAY_MODE [dir]:
-   PARTITION [a100]:
-   CPU_PARTITION [med]:
    ACCOUNT [<pi>_cryosparc]:
    ACCEPT_COST [no]:
-   RESERVATION []:
-   WALLTIME [72:00:00]:
-   SLURM_MODE [bind]:
-   SLURM_SUBMIT_HOST [<the login node you are on>]:
-   LOGIN_HOST [login01.arch.jhu.edu]:
-   APPTAINER_MODULE []:
-   RUN_USER [<you>]:
-   RUN_GROUP [<pi>]:
-   TMP_DIR [/tmp/cryosparc-<pi>-<you>]:
+   The lane (CryoSPARC's jobs) and the rest: PARTITION=a100 CPU_PARTITION=med WALLTIME=72:00:00 SLURM_MODE=bind SLURM_SUBMIT_HOST=<the login node you are on> LOGIN_HOST=login01.arch.jhu.edu RUN_USER=ext-<pi>-cryosparc RUN_GROUP=<pi> TMP_DIR=/tmp/cryosparc-<pi>-ext-<pi>-cryosparc (blank: RESERVATION APPTAINER_MODULE)
+   Keep these lane settings? n asks each one (Y/n):
    ==> Config saved: /home/<affiliation>/<you>/.cryosparc/<pi>.ini
    No CryoSPARC is installed for <pi> yet (...). ARCH sets the lab up (init), which writes
    /scratch/<affiliation>/<pi>/cryosparc/state/master.sbatch and starts the master the first time, as the account the lab runs under.
@@ -280,14 +271,21 @@ This is the whole session. What you type is after the colon; a line that ends at
 Schmidt Sciences labs see ``login01.schmidtsciences.jhu.edu`` at ``LOGIN_HOST``.
 
 The file is ``~/.cryosparc/<pi>.ini`` in **your** home, mode 600: nobody else in the lab can read it.
-ARCH takes only the license ID from it, so the values you left with Enter do not matter.
+It is named after the lab (your PI's username), not after you: ``NAME``, ``LASTNAME``, ``RUN_GROUP`` and the
+file name are the lab; ``EMAIL`` and ``SRC_DIR`` are you (if you are the PI, both are your own username);
+``RUN_USER`` is the lab's CryoSPARC account, the one the master runs as (your own username until that
+account exists).
+ARCH takes only the license ID from it, so the values you left with Enter do not matter. If
+``<pi>_cryosparc`` has a spend cap, ``config`` also prints a few lines about ``MASTER_TIME`` before the
+``The master's Slurm job`` line and offers ``MASTER_TIME=30-00:00:00``: press Enter there too
+(:ref:`Settings <cryosparc-tut-settings>`, the note on ``MASTER_TIME``).
 
 The last lines, ``Config saved`` and ``No CryoSPARC is installed for <pi> yet``, are expected. Check what
 you typed:
 
 .. code-block:: bash
 
-   /apps/helpers/cryosparc.sh show | grep -E 'LICENSE_ID|MASTER_HOST'     # LICENSE_ID: its first 8 characters
+   /apps/helpers/cryosparc.sh show | grep LICENSE_ID     # its first 8 characters
 
 .. _cryosparc-tut-step-6-tell-arch-and-wait-for-the-install:
 
@@ -304,13 +302,13 @@ Step 6: Tell ARCH and wait for the install
       Please install CryoSPARC <version>.
 
 2. Wait for ARCH's answer on that ticket.
-3. ARCH's answer brings your ``<host>``, your ``<port>``, the lab's directories (``DEST``, ``PROJECT_DIRS``)
+3. ARCH's answer brings your ``<port>``, the lab's directories (``DEST``, ``PROJECT_DIRS``)
    and, once, the password of your lab's first CryoSPARC admin. Its login is the e-mail you gave in
    the ticket.
 
-ARCH reads the license ID from your file, types it and the rest of your lab's settings (port, host,
+ARCH reads the license ID from your file, types it and the rest of your lab's settings (port,
 partitions, the admin's e-mail, ``ACCEPT_COST=yes``) into the lab account's settings, installs CryoSPARC
-and starts the master.
+on a node of the ``cryosparc`` partition and starts the master there.
 
 .. _cryosparc-tut-step-7-check-it-and-change-the-password:
 
@@ -323,7 +321,7 @@ Step 7: Check it and change the password
 
    .. code-block:: bash
 
-      squeue -u ext-<pi>-cryosparc -n cryosparc-<pi>     # one line, state R, on <host>
+      squeue -u ext-<pi>-cryosparc -n cryosparc-<pi>     # one line, state R; NODELIST is your <host>
 
 2. Open CryoSPARC (:ref:`Tutorial 2 <cryosparc-tut-tutorial-2-open-cryosparc-and-run-a-job>`) and log in with the admin's
    e-mail and the password ARCH sent.
@@ -351,9 +349,10 @@ Next: create your members' logins (:ref:`Add a lab member <cryosparc-tut-add-a-l
 Tutorial 2: Open CryoSPARC and run a job
 ########################################
 
-*Who: everyone in the lab.* You need your lab's ``<host>`` and ``<port>`` and your CryoSPARC login (an
-e-mail and a password). Both come from your PI or lab manager. If you work for more than one PI, each
-lab has its own host, port and login: use the ones of the lab whose project you are working on.
+*Who: everyone in the lab.* You need your lab's ``<port>`` and your CryoSPARC login (an e-mail and a
+password), both from your PI or lab manager, and the master's ``<host>``, which ``squeue -u ext-<pi>-cryosparc -n cryosparc-<pi> -h -o %N``
+shows (it can change when the master's job starts again). If you work for more than one PI, each lab has
+its own master, port and login: use the ones of the lab whose project you are working on.
 
 .. _cryosparc-tut-step-1-open-the-web-interface:
 
@@ -430,9 +429,12 @@ happens in CryoSPARC's web interface.
 Start, stop, check
 ------------------
 
-CryoSPARC's master runs as a Slurm job of the lab's account, on your lab's ``<host>``. It has no time
-limit of its own and keeps running: after a node failure it comes back on the same host by itself, and
-ARCH brings it back after a maintenance (the ``cryosparc`` partition has no time limit).
+CryoSPARC's master runs as a Slurm job of the lab's account, on a node of the ``cryosparc`` partition
+(``<host>``). It has no time limit of its own and keeps running (on an allocation with No cap; with a
+spend cap it runs for the time ARCH set and is started again, see :ref:`Settings <cryosparc-tut-settings>`, the note on
+``MASTER_TIME``): after a node failure it comes back by
+itself, possibly on another node, and ARCH brings it back after a maintenance (the ``cryosparc``
+partition has no time limit). When it comes back on another node, the address changes with it.
 
 Check it, as yourself:
 
@@ -814,6 +816,31 @@ Rockfish e-mails and passwords.
 
 ARCH's answer says that the master runs again, with every process RUNNING and the license valid.
 
+**The admin login after the restore.** ``cryosparc.sh passwd`` resets one fixed login: the one whose
+e-mail is ``EMAIL`` in the lab's settings, the admin created at install. The restored database has only
+the logins that existed on Rockfish, so ``passwd`` stops with ``NotFoundException: User <e-mail> not found``.
+What ARCH runs, as the lab's account, on the master's node with the master running (for reference; a
+lab still installed under a person's own account runs it as that account):
+
+.. code-block:: bash
+
+   grep ^NAME= ~/.cryosparc/*.ini                        # the lab's NAME (the <pi> below)
+   squeue -u $(id -un) -n cryosparc-<pi> -h -o %N        # the master's node: run the rest there
+   I=instance://cryosparc-<pi> C=/opt/cryosparc/cryosparc_master/bin/cryosparcm   # the master's Apptainer instance, cryosparcm inside it
+   apptainer exec $I $C user list                        # the restored logins, Admin column
+   apptainer exec $I $C user resetpassword --email <an admin e-mail from the list>   # asks for the password
+
+If the list has no admin that can be used, create a new one:
+
+.. code-block:: bash
+
+   apptainer exec $I $C user create --email <e-mail> --username <unused name> \
+       --firstname <first> --lastname <last> --role admin
+
+Without ``--password``, both commands prompt for the password, so it stays out of the shell history.
+``I`` and ``C`` exist only in the shell that set them: in a new session, set them again. Then ``config`` sets
+``EMAIL`` to that admin's e-mail, so ``passwd`` works again.
+
 .. _cryosparc-tut-step-12-log-in-and-unarchive-the-project:
 
 Step 12: Log in and unarchive the project
@@ -1037,10 +1064,11 @@ and lists every prompt of ``config`` with the value it offers.
 |                                                              | The other paths do not follow a new ``DEST``: type ``DBPATH``, ``SSDPATH``,      |
 |                                                              | ``PROJECT_DIRS`` and ``STATE_DIR`` too                                           |
 +--------------------------------------------------------------+----------------------------------------------------------------------------------+
-| ``PROJECT_DIRS``                                             | comma-separated directories where your projects and data live. CryoSPARC sees    |
-|                                                              | ``DEST`` and these, nothing else of ``/scratch``. The default is ``projects/``   |
-|                                                              | under ``DEST``; any other directory must exist before the master starts, and the |
-|                                                              | lab's account must be able to write there through your PI's group                |
+| ``PROJECT_DIRS``                                             | comma-separated directories where your projects and data live (for example       |
+|                                                              | ``/projects/<pi>``, ``/scratch/<affiliation>/<pi>``). CryoSPARC sees ``DEST``    |
+|                                                              | and these, nothing else of ``/scratch``, ``/projects`` or the home directories   |
+|                                                              | (see the note below). The default is ``projects/`` under ``DEST``; any other     |
+|                                                              | directory must exist before the master starts                                    |
 +--------------------------------------------------------------+----------------------------------------------------------------------------------+
 | ``LICENSE_ID``                                               | your lab's license                                                               |
 +--------------------------------------------------------------+----------------------------------------------------------------------------------+
@@ -1048,13 +1076,16 @@ and lists every prompt of ``config`` with the value it offers.
 |                                                              | ``config`` offers ``25000`` to every new lab, and ARCH types yours at install:   |
 |                                                              | it cannot change once the database exists                                        |
 +--------------------------------------------------------------+----------------------------------------------------------------------------------+
-| ``MASTER_HOST``                                              | the node the master runs on: one of ``cryo01`` to ``cryo04``, set by ARCH. Never |
-|                                                              | a login node                                                                     |
+| ``MASTER_HOST``                                              | blank: the master's job runs on any node of ``MASTER_PARTITION`` (``cryo01`` to  |
+|                                                              | ``cryo04``) and writes that node into CryoSPARC's settings each time it starts.  |
+|                                                              | Set (labs installed before the partition): always that host. Never a login node  |
 +--------------------------------------------------------------+----------------------------------------------------------------------------------+
-| ``MASTER_PARTITION``, ``MASTER_QOS``, ``MASTER_RESERVATION`` | how the master's job reaches that host, set by ARCH at install                   |
+| ``MASTER_PARTITION``, ``MASTER_QOS``, ``MASTER_RESERVATION`` | how the master's job reaches its nodes, set by ARCH at install                   |
 +--------------------------------------------------------------+----------------------------------------------------------------------------------+
-| ``MASTER_CPUS``, ``MASTER_MEM``, ``MASTER_TIME``             | the master job's size (``4``, ``24G``) and its time limit (blank: the            |
-|                                                              | partition's)                                                                     |
+| ``MASTER_CPUS``, ``MASTER_MEM``, ``MASTER_TIME``             | the master job's size (``4``, ``24G``) and its time limit: ``UNLIMITED`` (the    |
+|                                                              | default). Blank leaves the partition's ``DefaultTime``, which on ``cryosparc``   |
+|                                                              | is 12 hours. ``UNLIMITED`` needs **No cap** on the allocation ``<pi>_cryosparc`` |
+|                                                              | (see the note below)                                                             |
 +--------------------------------------------------------------+----------------------------------------------------------------------------------+
 | ``ACCOUNT``                                                  | the Slurm account that pays: ``<pi>_cryosparc``                                  |
 +--------------------------------------------------------------+----------------------------------------------------------------------------------+
@@ -1072,40 +1103,100 @@ and lists every prompt of ``config`` with the value it offers.
 |                                                              | or the manager, given in the ticket (Tutorial 1, step 4). It cannot change after |
 |                                                              | the install                                                                      |
 +--------------------------------------------------------------+----------------------------------------------------------------------------------+
+| ``RUN_USER``, ``TMP_DIR``                                    | the account the master runs as, which names the master's private ``/tmp``        |
+|                                                              | (``TMP_DIR``, default ``/tmp/cryosparc-<pi>-<RUN_USER>``). ``RUN_USER`` defaults |
+|                                                              | to the lab's CryoSPARC account (``ext-<pi>-cryosparc``) when it exists, else to  |
+|                                                              | whoever runs ``config``. To change it, answer ``n`` at                           |
+|                                                              | ``Keep these lane settings?`` (or run ``config --detailed``), type the account   |
+|                                                              | at ``RUN_USER``, and ``-`` at ``TMP_DIR``, which ``config`` otherwise keeps      |
+|                                                              | under the old name                                                               |
++--------------------------------------------------------------+----------------------------------------------------------------------------------+
 | ``RUN_GROUP``                                                | your PI's group, which owns the lab's files                                      |
 +--------------------------------------------------------------+----------------------------------------------------------------------------------+
-| ``MODE``, ``SLURM_MODE``                                     | ``cluster``, ``bind``: leave them                                                |
+| ``MODE``                                                     | ``cluster``: CryoSPARC's jobs run through Slurm. ``config`` does not ask it      |
+|                                                              | (``config --detailed`` does)                                                     |
++--------------------------------------------------------------+----------------------------------------------------------------------------------+
+| ``SLURM_MODE``                                               | how CryoSPARC's master, inside its container, hands its jobs to Slurm. ``bind``  |
+|                                                              | (leave it): the node's own Slurm client (``sbatch``, ``squeue``, ``scancel``,    |
+|                                                              | the munge socket and the cluster's settings) is mounted into the container by    |
+|                                                              | ``/apps/helpers/slurm-apptainer.sh``, so the lane runs ``sbatch`` directly, as   |
+|                                                              | the account the master runs as. ``ssh``: the lane runs                           |
+|                                                              | ``ssh <SLURM_SUBMIT_HOST> sbatch ...`` instead, which needs an SSH key without a |
+|                                                              | passphrase from the master's node to that host; it is for clusters whose nodes   |
+|                                                              | cannot mount their Slurm client into a container, and a lab's                    |
+|                                                              | ``ext-<pi>-cryosparc`` account (no login shell) cannot use it.                   |
+|                                                              | ``SLURM_SUBMIT_HOST`` is read only with ``ssh``                                  |
 +--------------------------------------------------------------+----------------------------------------------------------------------------------+
 
 ``config`` does not ask ``PHASE``, ``CS_SIF`` and, once installed, ``VERSION``: they record what is installed
 and change only with ``update``.
+
+**Note:** ``PROJECT_DIRS`` **must list every folder you want to see inside the master.** The master runs in a
+container that mounts only ``DEST``, the home of the account it runs as, and the ``PROJECT_DIRS`` entries.
+A folder that is not on the list does not exist for CryoSPARC, even though it exists on the node: the
+web interface's file browser shows ``Error: Unable to retrieve files``, or only empty parent folders, and
+a job reports ``No such file or directory``. Separate the folders with commas, without spaces, and keep
+the entries already there:
+
+.. code-block:: text
+
+   PROJECT_DIRS=/scratch/<affiliation>/<pi>/cryosparc/projects,/projects/<pi>,/scratch/<affiliation>/<pi>
+
+- The lab's account reaches each folder through your PI's group: raw data must be readable by it, and
+  project folders writable. A subfolder that only its owner can read (mode 700) stays invisible.
+- Absolute, real paths only, the same rule for ``DEST``, ``DBPATH`` and ``SSDPATH``: no relative path, no ``~``,
+  no symbolic link (such as ``scratch_<pi>`` or ``projects_<pi>`` in a home). The bind mounts each path as
+  written: inside the container a link whose target is not mounted is broken, and CryoSPARC records in
+  its database the path it was given, so one folder reached through a link and through its real path is
+  two different paths to it. ``readlink -f <path>`` prints the real one.
+- A home directory works only if the lab's account can read it, and most homes are private.
+- The mounts are fixed when the master starts: after a change, ARCH runs ``config``, then ``restart`` (the
+  master), then ``lane`` (the jobs, which mount the same list).
+- To check from the master's node: ``apptainer exec instance://cryosparc-<pi> ls -ld <folder>``.
+
+**Note:** ``MASTER_TIME=UNLIMITED`` **needs No cap on** ``<pi>_cryosparc``\ **.** The cluster starts a job only if its
+time limit x what it uses fits in what is left of its account's spend cap. With no time limit that never
+fits, so on an allocation with a spend cap the master's job stays pending with ``AssocGrpBillingMinutes``
+however little of the cap is used. The cap is the Spend Cap of the allocation ``<pi>_cryosparc`` (Allocation
+Detail in the portal), not something of ``ext-<pi>-cryosparc``. Your lab picks one:
+
+- **No cap** on ``<pi>_cryosparc`` and ``MASTER_TIME=UNLIMITED``: the master runs until it is stopped, and the
+  account has no spending ceiling on the cluster, its GPU jobs included.
+- **A cap** and a finite ``MASTER_TIME`` (e.g. ``30-00:00:00``): the master ends at that time and ARCH starts
+  it again. It uses 33 SU an hour of that cap (about 23,760 SU in 30 days).
+
+``config`` checks this: on an account with a spend cap it says so before the ``MASTER_*`` question and offers
+``MASTER_TIME=30-00:00:00`` (Enter keeps it). ``start`` and ``restart`` refuse ``UNLIMITED`` there before they
+stop or submit anything, and ``status`` explains a master's job that waits for this reason.
 
 .. _cryosparc-tut-the-masters-slurm-job:
 
 The master's Slurm job
 ----------------------
 
-The master is a Slurm job named ``cryosparc-<pi>``, owned by the lab's account, on ``MASTER_HOST``, charged
+The master is a Slurm job named ``cryosparc-<pi>``, owned by the lab's account, on a node of ``MASTER_PARTITION`` (always ``MASTER_HOST`` when set), charged
 to ``ACCOUNT``. Its file is ``<DEST>/state/master.sbatch``. ``cryosparc.sh`` writes that file from the lab's
 settings, so a change goes through ``config`` (ARCH's): an edit by hand is lost.
 
-+---------------------------------------------+------------------------------------------------------------------+
-| In the file                                 | From the setting                                                 |
-+=============================================+==================================================================+
-| ``--job-name=cryosparc-<NAME>``             | ``NAME`` (your PI's JHED)                                        |
-+---------------------------------------------+------------------------------------------------------------------+
-| ``--partition``, ``--nodelist``             | ``MASTER_PARTITION``, ``MASTER_HOST``                            |
-+---------------------------------------------+------------------------------------------------------------------+
-| ``--account``, ``--qos``, ``--reservation`` | ``ACCOUNT``; ``MASTER_QOS`` and ``MASTER_RESERVATION``, when set |
-+---------------------------------------------+------------------------------------------------------------------+
-| ``--cpus-per-task``, ``--mem``, ``--time``  | ``MASTER_CPUS``, ``MASTER_MEM``; ``MASTER_TIME``, when set       |
-+---------------------------------------------+------------------------------------------------------------------+
-| ``--requeue``                               | always: after a node failure the job comes back on the same host |
-+---------------------------------------------+------------------------------------------------------------------+
-| ``--comment=accept_cost``                   | ``ACCEPT_COST=yes``                                              |
-+---------------------------------------------+------------------------------------------------------------------+
-| ``--output``                                | ``<DEST>/state/run/master-<job>.log``, the master job's log      |
-+---------------------------------------------+------------------------------------------------------------------+
++---------------------------------------------+--------------------------------------------------------------------------------+
+| In the file                                 | From the setting                                                               |
++=============================================+================================================================================+
+| ``--job-name=cryosparc-<NAME>``             | ``NAME`` (your PI's JHED)                                                      |
++---------------------------------------------+--------------------------------------------------------------------------------+
+| ``--partition``, ``--nodelist``             | ``MASTER_PARTITION``; ``MASTER_HOST``, when set                                |
++---------------------------------------------+--------------------------------------------------------------------------------+
+| ``--account``, ``--qos``, ``--reservation`` | ``ACCOUNT``; ``MASTER_QOS`` and ``MASTER_RESERVATION``, when set               |
++---------------------------------------------+--------------------------------------------------------------------------------+
+| ``--cpus-per-task``, ``--mem``, ``--time``  | ``MASTER_CPUS``, ``MASTER_MEM``; ``MASTER_TIME``, when set (``UNLIMITED`` by   |
+|                                             | default)                                                                       |
++---------------------------------------------+--------------------------------------------------------------------------------+
+| ``--requeue``                               | always: after a node failure the job comes back (on any node of the partition; |
+|                                             | on ``MASTER_HOST`` when set)                                                   |
++---------------------------------------------+--------------------------------------------------------------------------------+
+| ``--comment=accept_cost``                   | ``ACCEPT_COST=yes``                                                            |
++---------------------------------------------+--------------------------------------------------------------------------------+
+| ``--output``                                | ``<DEST>/state/run/master-<job>.log``, the master job's log                    |
++---------------------------------------------+--------------------------------------------------------------------------------+
 
 ARCH's ``cryosparc.sh start`` submits this file, as the lab's account.
 
@@ -1180,47 +1271,56 @@ You run these as yourself:
 When something fails
 --------------------
 
-+-------------------------------------------------------------------------------+--------------------------------------------------------------------------------------+
-| Symptom                                                                       | Cause, fix                                                                           |
-+===============================================================================+======================================================================================+
-| ``No CryoSPARC is installed for <pi> yet`` at the end of ``config``           | expected: you saved your license ID in your own home (Tutorial 1, step 5)            |
-+-------------------------------------------------------------------------------+--------------------------------------------------------------------------------------+
-| ``srun: error: ... DNS SRV lookup failed`` and                                | the command ran on a login node: run it on the master's node                         |
-| ``srun: fatal: Could not establish a configuration source`` after ``status``, | (:ref:`Commands <cryosparc-tut-commands>`, the note)                                 |
-| ``passwd``, ``backup`` or ``lane``                                            |                                                                                      |
-+-------------------------------------------------------------------------------+--------------------------------------------------------------------------------------+
-| ``'<command>' is not yours to run``                                           | your lab runs as ``ext-<pi>-cryosparc``, so ``cryosparc.sh`` runs only               |
-|                                                                               | ``config``, ``show``, ``versions`` and ``project-relink`` for you: ask ARCH on a     |
-|                                                                               | ticket; passwords change in the web interface                                        |
-|                                                                               | (:ref:`A forgotten or first password <cryosparc-tut-a-forgotten-or-first-password>`) |
-+-------------------------------------------------------------------------------+--------------------------------------------------------------------------------------+
-| ``you are in the groups of several labs``                                     | ``config`` did not name the lab and you are in several PIs' groups:                  |
-|                                                                               | ``CS_LAB=<pi> /apps/helpers/cryosparc.sh config``                                    |
-+-------------------------------------------------------------------------------+--------------------------------------------------------------------------------------+
-| ``MASTER_HOST: give the lab's host ...; nothing was saved``                   | you pressed Enter at ``MASTER_HOST``: run ``config`` again and type ``cryo01``       |
-|                                                                               | there                                                                                |
-+-------------------------------------------------------------------------------+--------------------------------------------------------------------------------------+
-| The master's job stays pending                                                | ``squeue -u ext-<pi>-cryosparc`` shows the reason. Its host is busy or down:         |
-|                                                                               | open a ticket                                                                        |
-+-------------------------------------------------------------------------------+--------------------------------------------------------------------------------------+
-| ``Account 'X' is not available for user ...`` when a job is submitted         | the lab's ``ACCOUNT`` is wrong: open a ticket (ARCH fixes it with ``config``,        |
-|                                                                               | then ``lane``)                                                                       |
-+-------------------------------------------------------------------------------+--------------------------------------------------------------------------------------+
-| A job fails at submit with ``[BILLING] ... Proceed? [y/N]`` and ``Cancelled`` | the cluster asks for a cost confirmation CryoSPARC cannot give: open a ticket        |
-|                                                                               | (ARCH sets ``ACCEPT_COST=yes``, then ``lane``)                                       |
-+-------------------------------------------------------------------------------+--------------------------------------------------------------------------------------+
-| OnDemand session shows "nothing answers" or a connection error                | the master is stopped (``squeue -u ext-<pi>-cryosparc -n cryosparc-<pi>`` prints     |
-|                                                                               | nothing): ask ARCH to start it, then reload the page in Firefox                      |
-+-------------------------------------------------------------------------------+--------------------------------------------------------------------------------------+
-| Your lab is not in the OnDemand list                                          | ARCH adds it: open a ticket                                                          |
-+-------------------------------------------------------------------------------+--------------------------------------------------------------------------------------+
-| SSH tunnel: ``channel open failed: administratively prohibited``              | the login node refused the forward: use OnDemand, and tell ARCH the login host       |
-|                                                                               | and port you used                                                                    |
-+-------------------------------------------------------------------------------+--------------------------------------------------------------------------------------+
-| Where the logs are                                                            | the master job's log ``<DEST>/state/run/master-<job>.log`` and CryoSPARC's           |
-|                                                                               | service logs in ``<DEST>/state/run/`` are readable only by the lab's account:        |
-|                                                                               | ARCH reads them. Give the job's number and the error the web interface shows         |
-+-------------------------------------------------------------------------------+--------------------------------------------------------------------------------------+
++-------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+
+| Symptom                                                                       | Cause, fix                                                                            |
++===============================================================================+=======================================================================================+
+| ``No CryoSPARC is installed for <pi> yet`` at the end of ``config``           | expected: you saved your license ID in your own home (Tutorial 1, step 5)             |
++-------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+
+| ``NotFoundException: User <e-mail> not found`` after ``passwd``               | the database was restored from Rockfish and has no login with the settings'           |
+|                                                                               | ``EMAIL``                                                                             |
+|                                                                               | (:ref:`Tutorial 4, step 11 <cryosparc-tut-step-11-ask-arch-to-restore-the-database>`, |
+|                                                                               | the admin login after the restore)                                                    |
++-------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+
+| ``srun: error: ... DNS SRV lookup failed`` and                                | the command ran on a login node: run it on the master's node                          |
+| ``srun: fatal: Could not establish a configuration source`` after ``status``, | (:ref:`Commands <cryosparc-tut-commands>`, the note)                                  |
+| ``passwd``, ``backup`` or ``lane``                                            |                                                                                       |
++-------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+
+| ``'<command>' is not yours to run``                                           | your lab runs as ``ext-<pi>-cryosparc``, so ``cryosparc.sh`` runs only                |
+|                                                                               | ``config``, ``show``, ``versions`` and ``project-relink`` for you: ask ARCH on a      |
+|                                                                               | ticket; passwords change in the web interface                                         |
+|                                                                               | (:ref:`A forgotten or first password <cryosparc-tut-a-forgotten-or-first-password>`)  |
++-------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+
+| ``you are in the groups of several labs``                                     | ``config`` did not name the lab and you are in several PIs' groups:                   |
+|                                                                               | ``CS_LAB=<pi> /apps/helpers/cryosparc.sh config``                                     |
++-------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+
+| ``MASTER_HOST: leave it blank ...; nothing was saved``                        | ``MASTER_HOST`` got a login node, or a name the cluster does not know, four           |
+|                                                                               | times: run ``config`` again and press Enter at ``Keep these MASTER_* settings?``      |
++-------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+
+| The master's job stays pending                                                | ``squeue -u ext-<pi>-cryosparc`` shows the reason. The partition's nodes are          |
+|                                                                               | busy or down: open a ticket                                                           |
++-------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+
+| The master's job pending with ``AssocGrpBillingMinutes``, time limit          | ``<pi>_cryosparc`` has a spend cap: No cap on the allocation, or a finite             |
+| ``UNLIMITED``                                                                 | ``MASTER_TIME`` (:ref:`Settings <cryosparc-tut-settings>`, the note on                |
+|                                                                               | ``MASTER_TIME``); open a ticket                                                       |
++-------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+
+| ``Account 'X' is not available for user ...`` when a job is submitted         | the lab's ``ACCOUNT`` is wrong: open a ticket (ARCH fixes it with ``config``,         |
+|                                                                               | then ``lane``)                                                                        |
++-------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+
+| A job fails at submit with ``[BILLING] ... Proceed? [y/N]`` and ``Cancelled`` | the cluster asks for a cost confirmation CryoSPARC cannot give: open a ticket         |
+|                                                                               | (ARCH sets ``ACCEPT_COST=yes``, then ``lane``)                                        |
++-------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+
+| OnDemand session shows "nothing answers" or a connection error                | the master is stopped (``squeue -u ext-<pi>-cryosparc -n cryosparc-<pi>`` prints      |
+|                                                                               | nothing): ask ARCH to start it, then reload the page in Firefox                       |
++-------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+
+| Your lab is not in the OnDemand list                                          | ARCH adds it: open a ticket                                                           |
++-------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+
+| SSH tunnel: ``channel open failed: administratively prohibited``              | the login node refused the forward: use OnDemand, and tell ARCH the login host        |
+|                                                                               | and port you used                                                                     |
++-------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+
+| Where the logs are                                                            | the master job's log ``<DEST>/state/run/master-<job>.log`` and CryoSPARC's            |
+|                                                                               | service logs in ``<DEST>/state/run/`` are readable only by the lab's account:         |
+|                                                                               | ARCH reads them. Give the job's number and the error the web interface shows          |
++-------------------------------------------------------------------------------+---------------------------------------------------------------------------------------+
 
 Anything else: open a ticket with ARCH (Tutorial 1, step 4, has the addresses). Paste the command and
 its output, never the license ID.

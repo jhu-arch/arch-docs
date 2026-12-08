@@ -71,6 +71,11 @@ Your onboarding path depends on whether you have a **Johns Hopkins Enterprise Di
 
      - Enter the 6-digit code from your OTP authenticator app when prompted.
 
+     .. note::
+
+        - **Users can set up two 2FA codes, but only the first one will work for SSH connections. Both 2FA codes will work when logging in to the portal.**
+   
+
 |
 |
 

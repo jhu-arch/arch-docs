@@ -35,7 +35,8 @@ extensions = [
     'sphinx_copybutton',
     'sphinxcontrib.mermaid',
     'sphinx_new_tab_link',
-    'sphinx_search.extension'
+    'sphinx_search.extension',
+    'sphinxcontrib.video'
 ]
 
 # List of patterns, relative to source directory, that match files and

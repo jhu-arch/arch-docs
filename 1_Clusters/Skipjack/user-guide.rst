@@ -973,6 +973,167 @@ If the student tries to submit more GPUs than the limit number being set, the jo
 
 ----
 
+.. _request and manage classes:
+
+Request and Manage Classes
+--------------------------
+
+PIs can request a class in the Skipjack Portal, register students, assign Teaching Assistant (TA) Managers, and manage student registration.
+
+Submit a New Class Request
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+After logging into the `Arch Portal`_, navigate to **Projects → My Classes**.
+
+1. Open **Projects**.
+2. Select **My Classes**.
+3. Click **+ Class Request**.
+4. Complete the Class Request form.
+5. Click **Submit Class Request**.
+
+**Completing the Class Request Form**
+
+.. only:: html
+
+   .. video:: images/class-request-form.mp4
+      :width: 1000
+      :alt: Completing the class request form
+
+
+**After submission, a new page displays the class information and its current status.**
+
+.. image:: images/class-pending-review.png
+   :alt: Class request pending review
+
+.. note::
+
+   **Pending Review:** Your class request is awaiting review by a member of the Research Computing team. The request must be approved before the class can be used.
+
+Class Approval and Student Registration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Once your class request is approved, return to **Projects → My Classes** and select your newly approved class.
+
+.. image:: images/class-approved.png
+   :alt: Approved class in the My Classes list
+
+The class page opens and displays the class information and its registered students.
+
+.. image:: images/class-details.png
+   :alt: Class details page with registered students
+
+**What happens to registered students?**
+
+Each student receives an email at their registered external email address. The email contains a link to complete their registration.
+
+.. image:: images/class-student-email.png
+   :alt: Student registration email
+
+.. important::
+
+   **24-hour expiration:** The registration link expires after 24 hours. Students must use the link
+   before it expires.
+
+**Completing Student Registration**
+
+Students must complete the following steps:
+
+1. Open the registration link received by email.
+2. Set a password.
+3. Configure MFA authentication.
+4. Accept the Terms of Service (ToS).
+
+.. only:: html
+
+   .. video:: images/class-student-registration.mp4
+      :width: 800
+      :alt: Completing student registration
+
+.. only:: latex
+
+   A video walkthrough of student registration is available in the online version of this guide.
+
+.. important::
+
+   Although the student account is activated when the class is approved, the student cannot access
+   the cluster until registration is completed and the Terms of Service are accepted.
+
+Add TA Managers
+^^^^^^^^^^^^^^^
+
+PIs can assign one or more Teaching Assistant (TA) Managers to help manage their class.
+
+1. Open the class page.
+2. Locate the **Who can manage this class** section.
+3. Enter the JHED ID of the person you want to add.
+4. Click **Add**.
+
+.. image:: images/class-add-ta-managers.png
+   :alt: Adding a TA Manager to a class
+
+.. important::
+
+   Only users with JHED accounts can be added as TA Managers. External accounts cannot be assigned
+   this role.
+
+Request Additional Students
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+PIs and TA Managers can request additional students for an existing class.
+
+1. Open the class page.
+2. Click **+ Request New Students**.
+3. Enter the student information in the displayed text field, one student per line, using the
+   following format:
+
+   .. code-block:: text
+
+      Full Name, JHED ID, External Email
+
+   Example:
+
+   .. code-block:: text
+
+      John Doyle, jdoyl1, johndoyle.test@gmail.com
+      Sarah Mitchell, smitch2, sarah.mitchell.test@gmail.com
+      Michael Carter, mcarte3, michael.carter.test@gmail.com
+
+   .. image:: images/class-request-students.png
+      :alt: Request New Students form
+
+4. Review the student information.
+5. Click **Submit to Approval**.
+
+A Research Computing team member will review your request.
+
+.. note::
+
+   If a request is denied, a justification explaining the reason for the denial will be provided.
+
+Resend Student Registration Links
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+If a student loses their registration email or does not use the link within 24 hours, the PI or
+TA Manager can request a new registration link.
+
+1. Open the class page.
+2. Locate the student list.
+3. Select the student or students who need a new link.
+4. Click **Resend Reset Link**.
+
+.. image:: images/class-resend-link.png
+   :alt: Resending a registration link to selected students
+
+.. tip::
+
+   **New registration email sent.** The selected students will receive a new registration email at
+   their registered external email addresses.
+
+|
+|
+
+----
+
 Non-PI Users
 ############
 

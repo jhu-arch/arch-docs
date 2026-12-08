@@ -139,10 +139,10 @@ Upon first login, users will be asked to accept the Terms of Service.
 Set Up Multi-Factor Authentication
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Users with a JHED ID do not need to set up a separate One-Time Password (OTP)
-authenticator app. Instead, they should use their JHED ID to log in after setting
+JHED-ID Users do not need to set up a separate One-Time Password (OTP)
+authenticator app, but should use their JHED ID to log in after setting
 up their account in the Arch Portal (see `Create or Activate an Account`_). Conversely,
-users without a JHED ID must set up an OTP authenticator app to connect to Skipjack.
+non JHED-ID users must set up an OTP authenticator app to connect to Skipjack.
 To set up an OTP authenticator app for your account, follow these steps:
 
 1. Navigate to My Profile.
@@ -154,6 +154,10 @@ To set up an OTP authenticator app for your account, follow these steps:
 2. Under **Two-Factor Auth (2FA)**, click the "Set up 2FA" button.
 
    .. image:: images/2fa-setup.png
+
+.. note:: 
+
+   - **More than one 2FA codes can be set up, but only the first one will work for SSH conections. All will work for portal login.**
 
 3. On the next screen, find the "Set up Authenticator application" link in
    the bottom right.

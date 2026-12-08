@@ -65,16 +65,20 @@ Your onboarding path depends on whether you have a **Johns Hopkins Enterprise Di
 
      - Type ``yes`` at the host-ley prompt to trust the server.
 
+
   #. Authentication
 
-     - Enter your **JHED ID**/Skipjack cluster password.
+   .. rst-class:: spaced
 
-     - Enter the 6-digit code from your OTP authenticator app when prompted.
+     - **JHED users:** follow the screen instructions and authentificate through JHU. 
+
+
+     - **Non-JHED users:** enter your password followed by the 6-digit code from your OTP authenticator app when prompted.
 
      .. note::
 
-        - **Users can set up two 2FA codes, but only the first one will work for SSH connections. Both 2FA codes will work when logging in to the portal.**
-   
+        - **Non-JHED users can set up more than one 2FA/OTP codes, but only the first one will work for SSH connections. All 2FA codes will work when logging in to the portal.**
+
 
 |
 |

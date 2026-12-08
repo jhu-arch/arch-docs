@@ -753,7 +753,11 @@ Request a Project Compute Allocation
 
 .. note::
 
+   .. rst-class:: spaced
+
    - **This section is for PIs with an approved project.**
+
+   - **A compute allocation is required to run computational workloads on Skipjack. PIs must request and obtain approval for a compute allocation before requesting paid project storage.** 
 
 Once a project is approved, a compute allocation for time on the cluster can be requested.
 
@@ -792,7 +796,13 @@ Request Project Storage
 
 .. note::
 
+   .. rst-class:: spaced
+
    - **This section is for PIs with an approved project.**
+
+   - **Skipjack is a high-performance computing (HPC) environment, not a long-term storage service. Project Storage supports the data and workloads of computational work on the cluster.**
+
+   - **A compute allocation is required for Project Storage. You may request the allocation first and the storage later, or both at the same time; storage is approved only after the allocation is approved. Storage-only projects, without a compute allocation, are not supported.**
 
 Skipjack has two kinds of group storage for a PI:
 

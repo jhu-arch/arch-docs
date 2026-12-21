@@ -25,9 +25,9 @@ Slurm divides resources into **partitions**, sometimes called **queues**. Each p
      - 2
      - 88
      - 2 000
-     - 24 × A100 MIG ``2g.20gb`` slices (20 GB each)
+     - 16 × A100 MIG ``3g.40gb`` slices (40 GB each)
      - 4:00:00
-     - AMD EPYC 7443 (24-core); 8 × A100 80 GB per node, each split into 3 MIG slices
+     - AMD EPYC 7443 (24-core); 8 × A100 80 GB per node, each split into 2 MIG slices
    * - ``agentic``
      - 3
      - 216 (hyperthreads)
@@ -35,13 +35,55 @@ Slurm divides resources into **partitions**, sometimes called **queues**. Each p
      - (N/A)
      - 7-00:00:00
      - Intel Xeon Platinum 8480+ (56-core) dual-socket nodes
-   * - ``med``
-     - 74
-     - 108
+   * - ``low``
+     - 672
+     - 48
      - 4 000
      - (N/A)
      - 72:00:00
-     - Intel Xeon Platinum 8480+ (56-core) dual-socket nodes
+     - Intel Xeon Gold 6248R (24-core) dual-socket nodes, 192 GB
+   * - ``med``
+     - 121
+     - 108 (74 nodes) or 64 (47 nodes)
+     - 4 000
+     - (N/A)
+     - 72:00:00
+     - Intel Xeon Platinum 8480+ (56-core) or Intel Xeon Gold 6448Y (32-core) dual-socket nodes
+   * - ``high``
+     - 25
+     - 128
+     - 4 000
+     - (N/A)
+     - 72:00:00
+     - Intel Xeon Platinum 8592+ (64-core) dual-socket nodes, 512 GB
+   * - ``midmem``
+     - 18
+     - 48
+     - 8 000
+     - (N/A)
+     - 72:00:00
+     - Intel Xeon Cascade Lake (24-core) dual-socket nodes, 384 GB
+   * - ``highmem``
+     - 40
+     - 48
+     - 16 000
+     - (N/A)
+     - 72:00:00
+     - Intel Xeon Cascade Lake (24-core) dual-socket nodes, 768 GB
+   * - ``bigmem``
+     - 12
+     - 48
+     - 34 000
+     - (N/A)
+     - 72:00:00
+     - Intel Xeon Cascade Lake (24-core) dual-socket nodes, 1.5 TB
+   * - ``cryosparc``
+     - 4
+     - 44
+     - 4 000
+     - (N/A)
+     - No limit
+     - Intel Xeon Gold 6248R (24-core) dual-socket nodes, 192 GB; only for CryoSPARC masters
    * - ``l40s``
      - 8
      - 124
@@ -49,13 +91,20 @@ Slurm divides resources into **partitions**, sometimes called **queues**. Each p
      - 8 × NVIDIA L40S 48 GB
      - 72:00:00
      - AMD EPYC 9534 (64-core) + high-mem L40S GPUs
-   * - ``a100``
-     - 13
-     - 88
-     - 6 000
-     - 8 × NVIDIA A100 80 GB
+   * - ``l40s_rf``
+     - 4
+     - 60
+     - 16 000
+     - 8 × NVIDIA L40S 48 GB
      - 72:00:00
-     - AMD EPYC 7443 (24-core) + A100 GPUs
+     - 32-core dual-socket nodes, 1 TB
+   * - ``a100``
+     - 41
+     - 88, 64 or 48 (by node type)
+     - 4 000 default, 6 000 max
+     - 8 × A100 80 GB, 4 × A100 80 GB, or 4 × A100 40 GB
+     - 72:00:00
+     - Three node types; choose one with ``--constraint`` (see :ref:`a100 <partition-a100>`)
    * - ``h100``
      - 32
      - 124
@@ -94,85 +143,6 @@ Slurm divides resources into **partitions**, sometimes called **queues**. Each p
      - Intel(R) Xeon(R) 6767P (64-core) with NVIDIA RTX PRO 6000 Blackwell GPUs
 
 
-Planned Partitions (Rockfish Migration)
----------------------------------------
-
-.. admonition:: Not available yet
-   :class: warning
-
-   The partitions below will be added as Rockfish hardware moves into Skipjack. They cannot be used yet.
-   Names, node counts and limits may change before they go live; this page will be updated as each one opens.
-
-.. list-table:: **Planned partitions from Rockfish hardware**
-   :header-rows: 1
-   :widths: 14 10 12 14 18 32
-
-   * - **Partition (planned)**
-     - **# Nodes**
-     - **CPU cores / node**
-     - **Memory / core (MB)**
-     - **GPUs / node**
-     - **Rockfish equivalent**
-   * - ``low``
-     - 672
-     - 44
-     - 4 000
-     - (N/A)
-     - ``parallel`` (Intel Xeon Gold 6248R, 192 GB)
-   * - ``med`` (added nodes)
-     - 47
-     - 60
-     - 4 000
-     - (N/A)
-     - Rockfish Sapphire Rapids nodes (Intel Xeon Gold 6448Y, 256 GB); join the existing ``med`` partition
-   * - ``high``
-     - 25
-     - 124
-     - 4 000
-     - (N/A)
-     - Rockfish Emerald Rapids nodes (Intel Xeon Platinum 8592+, 512 GB)
-   * - ``midmem``
-     - 23
-     - 44
-     - 8 000
-     - (N/A)
-     - 384 GB memory nodes
-   * - ``highmem``
-     - 44
-     - 44
-     - 16 000
-     - (N/A)
-     - 768 GB memory nodes
-   * - ``bigmem``
-     - 7
-     - 44
-     - 34 000
-     - (N/A)
-     - ``bigmem`` (1.5 TB memory nodes)
-   * - ``a100_40``
-     - 18
-     - 44
-     - 4 000
-     - 4 × NVIDIA A100 40 GB
-     - ``a100``
-   * - ``a100_80``
-     - 10
-     - 60
-     - 4 000
-     - 4 × NVIDIA A100 80 GB
-     - ``ica100``
-   * - L40S (name TBD)
-     - 4
-     - 60
-     - 16 000
-     - 8 × NVIDIA L40S 48 GB
-     - ``l40s``
-
-.. note::
-   The Rockfish A100 and L40S nodes get their own partitions rather than joining Skipjack's ``a100`` and ``l40s``
-   partitions, because they have fewer CPU cores and less memory per GPU. Default CPU and memory per GPU on these
-   partitions will differ from what you had on Rockfish; check your job scripts when they open.
-
 Partition Descriptions
 ------------------------
 
@@ -184,8 +154,8 @@ interactive_cpu
 interactive_gpu
 ~~~~~~~~~~~~~~~
 
-* **8 × NVIDIA A100 80 GB** per node, split into 24 MIG slices of 20 GB each - ideal for short GPU jobs and development.
-* Request one slice with ``--partition=interactive_gpu --gres=gpu:2g.20gb:1``.
+* **8 × NVIDIA A100 80 GB** per node, split into 16 MIG slices of 40 GB each (2 per GPU) - ideal for short GPU jobs and development.
+* Request one slice with ``--partition=interactive_gpu --gres=gpu:3g.40gb:1``.
 
 agentic
 ~~~~~~~
@@ -193,20 +163,92 @@ agentic
 * **No GPUs** – ideal for development while using agentic AI tools.
 * Agentic and IDE tools are not allowed on the login nodes; run them here instead. See :ref:`login-node-agents`.
 
+low
+~~~
+
+* **No GPUs** – the largest CPU partition: 672 nodes with 48 usable cores and 4 GB per core. Good for
+  many-node or many-job CPU work. Formerly Rockfish ``parallel``.
+
 med
 ~~~
 
 * **No GPUs** – general CPU partition for batch jobs.
+* Two node types: 74 nodes with 108 usable cores (Platinum 8480+) and 47 nodes with 64 usable cores
+  (Gold 6448Y). Jobs that need more than 64 cores on one node land on the larger nodes.
+
+high
+~~~~
+
+* **No GPUs** – 128 usable cores and 4 GB per core (about 510 GB) per node, for jobs that need many cores on
+  one node.
+
+midmem, highmem, bigmem
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* **No GPUs** – large-memory CPU nodes with 48 usable cores each.
+* ``midmem``: 8 GB per core (about 385 GB per node). ``highmem``: 16 GB per core (about 770 GB per node).
+  ``bigmem``: 34 GB per core (about 1.5 TB per node).
+* Choose the smallest one that fits your job: memory is billed, and the larger nodes are fewer.
+
+cryosparc
+~~~~~~~~~
+
+* **No GPUs** – set aside for the CryoSPARC master of each lab that ARCH has set up; it can't be used for other jobs.
+* CryoSPARC's compute jobs run on the regular partitions. See :ref:`CryoSPARC on Skipjack <cryosparc tutorial>`.
 
 l40s
 ~~~~
 
-* **8 × L40S 48 GB** per node.   
+* **8 × L40S 48 GB** per node. Each GPU comes with 14 cores and 84 GB of memory by default.
+
+l40s_rf
+~~~~~~~
+
+* **8 × L40S 48 GB** per node (the former Rockfish L40S nodes). Each GPU comes with 7 cores and 112 GB of
+  memory by default.
+
+.. _partition-a100:
 
 a100
 ~~~~
 
-* **8 × A100 80 GB** per node.
+The ``a100`` partition has three node types:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 10 28 12 14 36
+
+   * - **Nodes**
+     - **GPUs / node**
+     - **Usable cores**
+     - **Max memory per job**
+     - **Select with**
+   * - 13
+     - 8 × A100 80 GB (SXM)
+     - 88
+     - about 530 GB
+     - ``--constraint=a100_sxm``
+   * - 10
+     - 4 × A100 80 GB
+     - 64
+     - about 256 GB
+     - ``--constraint=a100_80``
+   * - 18
+     - 4 × A100 40 GB
+     - 48
+     - about 192 GB
+     - ``--constraint=a100_40``
+
+* Without a constraint your job can run on any of them; Slurm fills the 40 GB nodes first.
+* ``--constraint=<type>`` **requires** a type; ``--prefer=<type>`` asks for it but accepts any other.
+* Each GPU comes with **10 cores and 40 GB of memory** (4 GB per core) by default. Ask for more with
+  ``--mem-per-cpu`` (up to 6 GB per core) or ``--mem-per-gpu``, as long as it fits on the node type.
+
+.. code-block:: bash
+
+   #SBATCH --partition=a100
+   #SBATCH --gres=gpu:a100:1
+   #SBATCH --constraint=a100_80
 
 h100
 ~~~~
@@ -265,19 +307,19 @@ Sample Output:
 .. code-block:: console
 
    PartitionName=h100
-      AllowGroups=ALL AllowAccounts=jhu DenyQos=jsalt_2026
+      AllowGroups=ALL AllowAccounts=jhu DenyQos=class
       AllocNodes=ALL Default=NO QoS=N/A
-      DefaultTime=NONE DisableRootJobs=NO ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
+      DefaultTime=12:00:00 DisableRootJobs=NO ExclusiveUser=NO ExclusiveTopo=NO GraceTime=0 Hidden=NO
       MaxNodes=UNLIMITED MaxTime=3-00:00:00 MinNodes=0 LLN=NO MaxCPUsPerNode=124 MaxCPUsPerSocket=UNLIMITED
       NodeSets=h100
       Nodes=gh[101-132]
-      PriorityJobFactor=1 PriorityTier=1 RootOnly=NO ReqResv=NO OverSubscribe=YES:4
-      OverTimeLimit=NONE PreemptMode=REQUEUE
+      PriorityJobFactor=1 PriorityTier=5 RootOnly=NO ReqResv=NO OverSubscribe=YES:4
+      OverTimeLimit=NONE PreemptMode=OFF
       State=UP TotalCPUs=4096 TotalNodes=32 SelectTypeParameters=NONE
       JobDefaults=DefCpuPerGPU=30
       DefMemPerCPU=12000 MaxMemPerCPU=12000
-      TRES=cpu=3968,mem=49504000M,node=32,billing=4027,gres/gpu=128
-      TRESBillingWeights=CPU=1,Mem=0.0833G,GRES/gpu=2
+      TRES=cpu=3968,mem=49504000M,node=32,billing=256091,gres/gpu=128,gres/gpu:h100=128
+      TRESBillingWeights=CPU=62.5,Mem=5.2973G,GRES/gpu=1876
 
 Key Fields to Note
 ------------------
@@ -300,16 +342,23 @@ Helpful Tips
 
     PARTITION       AVAIL  TIMELIMIT   NODES(A/I/O/T) NODELIST
     interactive_cpu    up    4:00:00          1/2/0/3 csr[048-050]
-    interactive_gpu    up    4:00:00          1/1/0/2 ga[129-130]
-    agentic            up 7-00:00:00          1/2/0/3 csr[051-053]
-    med                up 3-00:00:00        68/0/6/74 csr[054-127]
-    a100               up 3-00:00:00        13/0/0/13 ga[131-143]
+    agentic            up 7-00:00:00          2/1/0/3 csr[051-053]
+    interactive_gpu    up    4:00:00          1/0/1/2 ga[129-130]
+    low                up 3-00:00:00   200/442/30/672 ccl[001-672]
+    med                up 3-00:00:00      114/1/6/121 csr[001-047,054-127]
+    high               up 3-00:00:00        0/23/2/25 cer[001-025]
+    midmem             up 3-00:00:00         4/9/5/18 mcl[001-018]
+    highmem            up 3-00:00:00       15/24/1/40 hcl[001-040]
+    bigmem             up 3-00:00:00         3/3/6/12 bcl[001-012]
+    cryosparc          up   infinite          2/2/0/4 cryo[01-04]
+    a100               up 3-00:00:00        37/0/4/41 ga[101-128,131-143]
     b200               up 3-00:00:00        12/4/0/16 gb[201-216]
-    b300               up 3-00:00:00        1/16/0/17 gb[301-317]
-    h100               up 3-00:00:00        31/1/0/32 gh[101-132]
-    h200               up 3-00:00:00          5/1/0/6 gh[201-206]
-    l40s               up 3-00:00:00          8/0/0/8 gl[105-112]
+    b300               up 3-00:00:00        16/0/1/17 gb[301-317]
+    h100               up 3-00:00:00        30/0/2/32 gh[101-132]
+    h200               up 3-00:00:00          5/0/1/6 gh[201-206]
     rtx6000            up 3-00:00:00          3/0/0/3 gr[101-103]
+    l40s               up 3-00:00:00          7/0/1/8 gl[105-112]
+    l40s_rf            up 3-00:00:00          1/3/0/4 gl[101-104]
 
   This provides a summary view of each partition’s usage and availability.
 
